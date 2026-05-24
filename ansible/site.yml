@@ -67,3 +67,14 @@
         name: "{{ service_name }}"
         enabled: yes
         state: started
+
+    - name: Healthcheck - verify service is responding
+      uri:
+        url: http://127.0.0.1:8000
+        return_content: yes
+        status_code: 200
+      register: healthcheck_result
+
+    - name: Display healthcheck result
+      debug:
+        msg: "Healthcheck passed: {{ healthcheck_result.content }}"
